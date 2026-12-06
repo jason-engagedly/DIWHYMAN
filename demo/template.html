@@ -210,14 +210,21 @@
   .repair-note { margin: 2px 0 0 2px; }
   .advice-list { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 8px; }
   .advice-list li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-  .advice-list li.pro-first { border-color: var(--warn); }
   .advice-list p { margin: 6px 0; font-size: 0.92rem; }
   .advice-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
   .fix-badge { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent); }
-  .pro-first .fix-badge { border-color: var(--warn); color: var(--warn); background: none; }
-  .advice-warn { color: var(--warn); font-weight: 500; }
-  .advice-warn.block { border: 1px solid var(--warn); border-radius: 10px; padding: 10px 12px; margin: 12px 0; }
-  .advice-warn.block ul { margin: 6px 0 0; padding-left: 18px; }
+  .plan-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
+  .plan-top .difficulty { margin: 0; flex: 1 1 220px; }
+  .flags { flex: 0 1 auto; }
+  .flags[open] { flex-basis: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 4px; }
+  .flags summary { display: inline-block; cursor: pointer; list-style: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; font-weight: 500; }
+  .flags summary::-webkit-details-marker { display: none; }
+  .flags[open] summary { border: none; padding: 0; }
+  .flags ul { list-style: none; padding: 0; margin: 4px 0 0; }
+  .flags li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .flags li p { margin: 4px 0 0; font-size: 0.92rem; }
+  .flag-tag { font-size: 0.8rem; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-left: 4px; white-space: nowrap; }
+  .flag-note { font-size: 0.85rem; color: var(--muted); margin: 4px 0; }
   .experience { margin: 0; }
   #exp-drywall_patching .experience { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .exp-q { margin: 0 0 8px; }
@@ -613,20 +620,24 @@ function renderRepairAdvice(repairPlan) {
   }
   $("repair-advice").innerHTML = `<h4>How to fix them</h4><ul class="advice-list">${repairPlan.repairs
     .map(
-      (r) => `<li class="${r.proRecommended ? "pro-first" : ""}">
+      (r) => `<li>
         <div class="advice-head"><span class="fix-badge">${escapeHtml(r.fix)}</span><strong>${escapeHtml(r.label)}</strong><span class="muted small">× ${r.count}</span></div>
         <p>${escapeHtml(r.method)}</p>
-        ${r.advice ? `<p class="advice-warn">⚠️ ${escapeHtml(r.advice)}</p>` : ""}
+        ${r.advice ? `<p class="flag-note">🚩 We added a note about this to the flags in your plan.</p>` : ""}
         <small>Difficulty: ${Tasks.difficultyLabel(r.difficulty)}</small>
       </li>`,
     )
     .join("")}</ul>`;
 }
 
-function repairWarningsHtml(repairPlan) {
-  const serious = repairPlan?.warnings.filter((w) => w.proRecommended) || [];
-  if (!serious.length) return "";
-  return `<div class="advice-warn block"><strong>⚠️ Before you paint:</strong><ul>${serious.map((w) => `<li>${escapeHtml(w.text)}</li>`).join("")}</ul></div>`;
+// Safety notes and "have a pro look" items all live behind one flag button, so the plan stays clean.
+function flagsHtml(repairPlan) {
+  const flags = Tasks.jobFlags(jobTasks(repairPlan), repairPlan);
+  if (!flags.length) return "";
+  const pros = flags.filter((f) => f.pro).length;
+  const items = flags.map((f) => `<li><strong>${escapeHtml(f.title)}</strong>${f.pro ? ` <span class="flag-tag">Have a pro look</span>` : ""}<p>${escapeHtml(f.text)}</p></li>`).join("");
+  return `<details class="flags"><summary>🚩 ${flags.length} flag${flags.length > 1 ? "s" : ""}${pros ? ` · ${pros} for a pro` : ""}</summary>
+    <p class="muted small">Good to know before you start.</p><ul>${items}</ul></details>`;
 }
 
 // ---------- Experience, asked per task ----------
@@ -931,7 +942,7 @@ function renderPlan(p, repairPlan) {
   }
   shopping.push(`<li>Painter's tape, drop cloths, fine-grit sanding sponges (180–220 grit), a 9" roller with 3/8" nap, a tray and a 2" angled brush</li>`);
   $("plan-body").innerHTML = `
-    ${difficultyHtml(repairPlan)}
+    <div class="plan-top">${difficultyHtml(repairPlan)}${flagsHtml(repairPlan)}</div>
     <div class="big-numbers">
       <div><strong>${Math.round(p.area.totalSqFt)}</strong><span>sq ft to paint</span></div>
       <div><strong>${p.coats}</strong><span>coat${p.coats > 1 ? "s" : ""} of paint</span></div>
@@ -939,7 +950,6 @@ function renderPlan(p, repairPlan) {
     </div>
     <ul class="shopping">${shopping.join("")}</ul>
     ${p.coats === 1 ? "<p class='hint small'>The paint is sized for two coats, in case one doesn't cover evenly.</p>" : ""}
-    ${repairWarningsHtml(repairPlan)}
     ${p.prepSteps.length ? `<h4>Key steps</h4><ol>${p.prepSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : ""}
     <details><summary>Why this plan</summary>
       <ul class="reasons">${p.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>

@@ -242,6 +242,9 @@ Decisions made while building the painting prototype, so they aren't reopened by
 | **Sanding is standard:** a light sand before the wipe-down, and between every coat | Pro practice for a better finish. |
 | Repairs pick the **right fix per problem**: caulk for gaps along trim and corner cracks, spackle for nail holes, mesh patch for medium holes, tape for wall cracks, new drywall for large holes | Each needs different materials and time. |
 | **Water damage and wide or diagonal cracks** always get "have a pro look first" | Safety principle: they can mean a leak or the house moving. |
+| **Warnings live behind one 🚩 flag button** at the top of the plan ("2 flags · 1 for a pro"), never scattered through the plan. Wording is calm and practical, and the AI's notes give tips only, leaving warnings to the app | The app should feel empowering, not scary. Every safety note is still there and one tap away, and items that need a pro say so plainly. |
+| The photo check stays **cautious about cracks** (unsure means "have a pro look"), now that the flag button keeps that from alarming people | A crack toward a window corner can mean the house is moving. In the first live test it flagged a hairline crack that way, and that's acceptable. |
+| Painting carries a **lead paint flag** for homes built before 1978 | Sanding old lead paint is a real hazard; a cheap test kit settles it. |
 | The AI preview is **one image of the finished room**: damage repaired, then painted | It shows what following the plan achieves. One image keeps the cost down. |
 | The AI preview is **Pro-only**, with a daily limit per user, and the server checks access before any paid call | Image generation costs money per image. |
 | Most painters **cut in freehand** and tape only where it's worth it; the app should recommend per edge rather than tape everything | Matches real practice. Not built yet. |
@@ -249,10 +252,9 @@ Decisions made while building the painting prototype, so they aren't reopened by
 ### Open questions
 
 - Spot-priming a few patches currently shows "1 gallon of primer." Allow quarts just for spot primer?
-- Add a short note under the finished-room preview when the repairs include water damage or wide cracks, so the clean picture doesn't hide that a pro should look first?
+- Show the 🚩 flag button next to the finished-room preview too, when the repairs include water damage or wide cracks, so the clean picture doesn't hide that a pro should look first?
 - The DIY-vs-pro wording still leans DIY in places ("Doing it yourself saves…"). Rework it to the neutral form in principle 1.
 - Check the difficulty ratings and time rates with working tradespeople.
-- In the first live test, the close-up check called a hairline crack running toward a window corner a possible structural crack, which brings a "have a pro look" warning. That follows the rule "when unsure, pick the serious type." Keep it that cautious, or ask the user a follow-up (how wide is it? is it growing?) before flagging?
 
 ---
 
@@ -267,3 +269,4 @@ Decisions made while building the painting prototype, so they aren't reopened by
 | 2026-11-21 | The AI preview now shows the finished room (holes, cracks and gaps repaired, then painted), tested on a realistic AI-generated room with damage. |
 | 2026-11-21 | Added "Product decisions so far" and "Open questions" (section 10), the learning and videos plan, and the updated Phase 1 list. Demo source and test photos moved into the repository. |
 | 2026-12-06 | Photo checks passed their first live test with Claude: the room check and the close-up check both found all four problems in the test room. The close-up check rated a hairline crack near the window corner as possibly structural (open question added). |
+| 2026-12-06 | Warnings moved behind one 🚩 flag button in the plan, with calmer wording; the AI's notes now give tips only. Added a lead paint flag for painting. Settled the crack question: stay cautious. |

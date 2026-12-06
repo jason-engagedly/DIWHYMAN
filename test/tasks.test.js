@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { TASKS, CATEGORIES, EXPERIENCE_LEVELS, tasksByCategory, difficultyLabel } from "../shared/tasks.js";
+import { TASKS, CATEGORIES, EXPERIENCE_LEVELS, tasksByCategory, difficultyLabel, jobFlags } from "../shared/tasks.js";
 import { REPAIR_TYPES, planRepairs } from "../shared/repairs.js";
 import { buildPaintPlan } from "../shared/paintCalc.js";
 import { estimateHours, rangeForExperience } from "../shared/hours.js";
@@ -94,4 +94,20 @@ test("experience is applied per task", () => {
 test("repairs report which extra skills they need", () => {
   assert.deepEqual(room.repairPlan.skills.sort(), ["drywall_patching", "interior_painting"]);
   assert.deepEqual(planRepairs([{ type: "trim_gaps", count: 2 }]).skills, ["interior_painting"]);
+});
+
+test("jobFlags gathers repair and task flags, pro items first", () => {
+  const repairPlan = planRepairs([
+    { type: "large_holes", count: 1 },
+    { type: "structural_cracks", count: 1 },
+  ]);
+  const flags = jobFlags(["interior_painting", "drywall_patching"], repairPlan);
+  assert.deepEqual(flags.map((f) => f.id), ["structural_cracks", "large_holes", "interior_painting"]);
+  assert.deepEqual(flags.map((f) => f.pro), [true, false, false]);
+  assert.ok(flags.every((f) => f.title && f.text));
+});
+
+test("jobFlags marks always-pro tasks as pro", () => {
+  const [flag] = jobFlags(["new_circuit"]);
+  assert.equal(flag?.pro, true);
 });

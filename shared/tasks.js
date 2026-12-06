@@ -41,7 +41,8 @@ export const TASKS = {
     difficulty: 2,
     factors: { skill: 2, physical: 2, mistakeCost: 1, tools: 1 },
     permit: "no",
-    safety: null,
+    safety: "caution",
+    safetyNote: "If your home was built before 1978, older layers may contain lead. A $10 test kit from the hardware store tells you before you sand or scrape.",
     question: "How much interior painting have you done?",
   },
   drywall_patching: {
@@ -256,4 +257,23 @@ export function tasksByCategory() {
       .filter(([, t]) => t.category === id)
       .map(([taskId, t]) => ({ id: taskId, ...t })),
   }));
+}
+
+/**
+ * Everything worth flagging for one job, gathered in one place so the plan itself stays clean.
+ * The app shows these behind a single flag button instead of scattering warnings through the plan.
+ * @param {string[]} taskIds the tasks in this job, e.g. ["interior_painting", "drywall_patching"]
+ * @param {{warnings?: {type: string, label: string, text: string, proRecommended: boolean}[]}} [repairPlan]
+ * @returns {{id: string, title: string, text: string, pro: boolean}[]} pro items first
+ */
+export function jobFlags(taskIds = [], repairPlan) {
+  const flags = [];
+  for (const w of repairPlan?.warnings || []) {
+    if (w.text) flags.push({ id: w.type, title: w.label, text: w.text, pro: Boolean(w.proRecommended) });
+  }
+  for (const id of taskIds) {
+    const t = TASKS[id];
+    if (t?.safetyNote) flags.push({ id, title: t.name, text: t.safetyNote, pro: t.safety === "always_pro" });
+  }
+  return flags.sort((a, b) => Number(b.pro) - Number(a.pro));
 }

@@ -79,7 +79,7 @@ export const REPAIR_TYPES = {
     materials: ["drywall_panel", "drywall_screws", "mesh_tape", "joint_compound", "drywall_knife"],
     proEach: [150, 300],
     spotPrime: true,
-    advice: "This is an advanced repair. If you haven't done drywall work before, it's worth getting a pro quote, especially for holes over 1 ft.",
+    advice: "This one is an advanced repair. If drywall is new to you, a pro quote is worth comparing, especially for holes over 1 ft.",
   },
   wall_cracks: {
     skill: "drywall_patching",
@@ -152,7 +152,7 @@ export const REPAIR_TYPES = {
     proEach: [100, 300],
     spotPrime: true,
     proRecommended: true,
-    advice: "Have a plumber or contractor find the leak first. Painting over an active leak hides the problem, and wet drywall can grow mold.",
+    advice: "Have a plumber or contractor find and fix the source first, so your new paint stays looking good. Paint can hide an active leak, and drywall that stays wet can grow mold.",
   },
   structural_cracks: {
     skill: null,
@@ -160,7 +160,7 @@ export const REPAIR_TYPES = {
     label: "Wide or diagonal cracks (over ¼ in., from door or window corners, or growing)",
     fix: "Have a pro look",
     difficulty: 5,
-    method: "Don't patch these yet. Cracks like this can be a sign the house is settling or moving, and a patch will just crack again.",
+    method: "Hold off on patching these until someone has looked. If the wall is still moving, a patch would just crack again.",
     task: (n) => `Get ${n} wide crack${n > 1 ? "s" : ""} checked`,
     hoursEach: [0, 0],
     wait: [0, 0],
@@ -168,7 +168,7 @@ export const REPAIR_TYPES = {
     proEach: [0, 0],
     spotPrime: false,
     proRecommended: true,
-    advice: "Have a contractor or structural engineer look before you patch or paint.",
+    advice: "Have a contractor or structural engineer take a look before you patch. Often it's normal settling, and one visit tells you for sure.",
   },
 };
 

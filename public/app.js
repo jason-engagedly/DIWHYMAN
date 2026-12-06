@@ -3,7 +3,7 @@ import { buildPaintPlan, paintableArea, CONDITIONS } from "/shared/paintCalc.js"
 import { estimateCosts, compareDiyVsPro, COST_DEFAULTS, money } from "/shared/costs.js";
 import { estimateHours, formatHours } from "/shared/hours.js";
 import { planRepairs, REPAIR_TYPES } from "/shared/repairs.js";
-import { TASKS, EXPERIENCE_LEVELS, difficultyLabel } from "/shared/tasks.js";
+import { TASKS, EXPERIENCE_LEVELS, difficultyLabel, jobFlags } from "/shared/tasks.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -133,7 +133,7 @@ function fillFromAnalysis(a) {
     box.checked = a.conditions.includes(box.value);
   }
   const confidence = {
-    low: "⚠️ Rough estimate: the photo didn't have much to judge size by. Measure the walls if you can.",
+    low: "Rough estimate: the photo didn't have much to judge size by. A tape measure will make it exact.",
     medium: "Reasonable estimate. A quick check with a tape measure will make it exact.",
     high: "Good estimate based on clear size clues in the photo.",
   }[a.size_confidence];
@@ -376,14 +376,14 @@ function renderRepairAdvice(repairPlan) {
   const items = repairPlan.repairs
     .map(
       (r) => `
-      <li class="${r.proRecommended ? "pro-first" : ""}">
+      <li>
         <div class="advice-head">
           <span class="fix-badge">${escapeHtml(r.fix)}</span>
           <strong>${escapeHtml(r.label)}</strong>
           <span class="muted small">× ${r.count}</span>
         </div>
         <p>${escapeHtml(r.method)}</p>
-        ${r.advice ? `<p class="advice-warn">⚠️ ${escapeHtml(r.advice)}</p>` : ""}
+        ${r.advice ? `<p class="flag-note">🚩 We added a note about this to the flags in your plan.</p>` : ""}
         <small>Difficulty: ${difficultyLabel(r.difficulty)}</small>
       </li>`,
     )
@@ -392,12 +392,26 @@ function renderRepairAdvice(repairPlan) {
 }
 
 
-function repairWarningsHtml(repairPlan) {
-  const serious = repairPlan?.warnings.filter((w) => w.proRecommended) || [];
-  if (!serious.length) return "";
-  return `<div class="advice-warn block"><strong>⚠️ Before you paint:</strong><ul>${serious
-    .map((w) => `<li>${escapeHtml(w.text)}</li>`)
-    .join("")}</ul></div>`;
+// Safety notes and "have a pro look" items all live behind one flag button, so the plan stays
+// clean and encouraging. The button shows how many flags there are; tapping it opens the list.
+function flagsHtml(repairPlan) {
+  const flags = jobFlags(jobTasks(repairPlan), repairPlan);
+  if (!flags.length) return "";
+  const pros = flags.filter((f) => f.pro).length;
+  const count = `${flags.length} flag${flags.length > 1 ? "s" : ""}`;
+  const items = flags
+    .map(
+      (f) => `<li>
+        <strong>${escapeHtml(f.title)}</strong>${f.pro ? ` <span class="flag-tag">Have a pro look</span>` : ""}
+        <p>${escapeHtml(f.text)}</p>
+      </li>`,
+    )
+    .join("");
+  return `<details class="flags">
+    <summary>🚩 ${count}${pros ? ` · ${pros} for a pro` : ""}</summary>
+    <p class="muted small">Good to know before you start.</p>
+    <ul>${items}</ul>
+  </details>`;
 }
 
 $("repair-photos").addEventListener("change", async (e) => {
@@ -741,7 +755,7 @@ function renderPlan(p, repairPlan) {
   shopping.push("<li>Painter's tape, drop cloths, fine-grit sanding sponges (180–220 grit), a 9\" roller with 3/8\" nap, a tray and a 2\" angled brush</li>");
 
   $("plan-body").innerHTML = `
-    ${difficultyHtml(repairPlan)}
+    <div class="plan-top">${difficultyHtml(repairPlan)}${flagsHtml(repairPlan)}</div>
     <div class="big-numbers">
       <div><strong>${Math.round(p.area.totalSqFt)}</strong><span>sq ft to paint</span></div>
       <div><strong>${p.coats}</strong><span>coat${p.coats > 1 ? "s" : ""} of paint</span></div>
@@ -750,7 +764,6 @@ function renderPlan(p, repairPlan) {
     <h3>🛒 Shopping list</h3>
     <ul class="shopping">${shopping.join("")}</ul>
     ${p.coats === 1 ? "<p class='hint'>The paint is sized for two coats, in case one doesn't cover evenly.</p>" : ""}
-    ${repairWarningsHtml(repairPlan)}
     ${p.prepSteps.length ? `<h3>🧰 Key steps</h3><ol>${p.prepSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : ""}
     <details><summary>Why this plan</summary>
       <ul class="reasons">${p.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
