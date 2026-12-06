@@ -271,3 +271,4 @@ Decisions made while building the painting prototype, so they aren't reopened by
 | 2026-12-06 | Photo checks passed their first live test with Claude: the room check and the close-up check both found all four problems in the test room. The close-up check rated a hairline crack near the window corner as possibly structural (open question added). |
 | 2026-12-06 | Warnings moved behind one 🚩 flag button in the plan, with calmer wording; the AI's notes now give tips only. Added a lead paint flag for painting. Settled the crack question: stay cautious. |
 | 2026-12-06 | The demo now shows a real-looking room: a free Unsplash photo (a 3D rendering by Spl Interiors) whose walls recolor live to the chosen paint, keeping the lighting. Its room numbers come from a live run of the photo check, which noticed the photo is a rendering. |
+| 2026-12-06 | Demo: the color fan is now step 1, at the top, so visitors see the room recolor before the measuring steps. |

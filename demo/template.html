@@ -291,12 +291,31 @@
 
     <!-- Right: the planner -->
     <main class="steps">
+      <section class="card">
+        <h2><span class="num">1</span> Pick your new color</h2>
+        <div class="brand-tabs" id="brand-tabs" role="tablist"></div>
+        <input id="color-search" type="search" placeholder="Search by name or code, e.g. Alabaster or SW 7008" aria-label="Search colors" />
+        <p class="hint small" id="brand-note">Loading colors…</p>
+        <div id="fan-view">
+          <div class="families" id="families"></div>
+          <div class="fan" id="fan" aria-label="Color fan"></div>
+          <div class="fan-nav">
+            <button id="fan-prev" class="round" type="button" aria-label="Previous strip">‹</button>
+            <input id="fan-scrub" type="range" min="0" value="0" aria-label="Move through the fan" />
+            <button id="fan-next" class="round" type="button" aria-label="Next strip">›</button>
+          </div>
+          <p class="hint small center" id="fan-position"></p>
+          <ul class="blade-detail" id="blade-detail"></ul>
+        </div>
+        <div id="search-view" hidden><ul class="search-results" id="search-results"></ul></div>
+      </section>
+
       <section class="card" id="step-experience">
         <div id="exp-interior_painting" class="exp-slot"></div>
       </section>
 
       <section class="card">
-        <h2><span class="num">1</span> Photo analysis</h2>
+        <h2><span class="num">2</span> Photo analysis</h2>
         <p class="hint small">In the real app, you snap a photo and AI reads the room. Here's what it reported for this sample room's photo:</p>
         <dl class="analysis">
           <div><dt>Walls in photo</dt><dd>12.5, 14 and 14 ft</dd></div>
@@ -309,7 +328,7 @@
       </section>
 
       <section class="card">
-        <h2><span class="num">2</span> Measure the room</h2>
+        <h2><span class="num">3</span> Measure the room</h2>
         <div class="walls-head">
           <strong>Wall lengths (ft)</strong>
           <label class="height" for="wall-height">Wall height (ft)
@@ -337,31 +356,12 @@
       </section>
 
       <section class="card" id="step-repairs">
-        <h2><span class="num">3</span> Holes, cracks and gaps</h2>
+        <h2><span class="num">4</span> Holes, cracks and gaps</h2>
         <p class="hint small">In the real app, you add close-up photos and AI sorts each spot into the right fix. The photo has no damage, so here are some typical repairs as an example. Change or add repairs to see the plan update.</p>
         <ul class="repairs" id="repairs"></ul>
         <button type="button" class="link" id="add-repair">+ Add a repair</button>
         <div id="exp-drywall_patching" class="exp-slot"></div>
         <div id="repair-advice" aria-live="polite"></div>
-      </section>
-
-      <section class="card">
-        <h2><span class="num">4</span> Pick your new color</h2>
-        <div class="brand-tabs" id="brand-tabs" role="tablist"></div>
-        <input id="color-search" type="search" placeholder="Search by name or code, e.g. Alabaster or SW 7008" aria-label="Search colors" />
-        <p class="hint small" id="brand-note">Loading colors…</p>
-        <div id="fan-view">
-          <div class="families" id="families"></div>
-          <div class="fan" id="fan" aria-label="Color fan"></div>
-          <div class="fan-nav">
-            <button id="fan-prev" class="round" type="button" aria-label="Previous strip">‹</button>
-            <input id="fan-scrub" type="range" min="0" value="0" aria-label="Move through the fan" />
-            <button id="fan-next" class="round" type="button" aria-label="Next strip">›</button>
-          </div>
-          <p class="hint small center" id="fan-position"></p>
-          <ul class="blade-detail" id="blade-detail"></ul>
-        </div>
-        <div id="search-view" hidden><ul class="search-results" id="search-results"></ul></div>
       </section>
 
       <section class="card" id="results">
@@ -644,7 +644,7 @@ function update() {
   } catch {
     $("area-total").innerHTML = `<span class="muted">Enter wall lengths and a height to see the square footage.</span>`;
     for (const id of ["kpi-sqft", "kpi-gal", "kpi-hours", "kpi-cost"]) $(id).textContent = "–";
-    $("plan-body").innerHTML = $("hours-body").innerHTML = $("cost-body").innerHTML = `<p class="muted">Fill in the measurements in step 2.</p>`;
+    $("plan-body").innerHTML = $("hours-body").innerHTML = $("cost-body").innerHTML = `<p class="muted">Fill in the measurements in step 3.</p>`;
     return;
   }
   renderAreaTotal(room, area);
