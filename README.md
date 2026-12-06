@@ -20,7 +20,7 @@ Snap a photo of a room and get a paint plan:
 
 | Step | What does it | Needs an API key? |
 |---|---|---|
-| Read the photo: wall color, wall lengths, doors/windows, surface problems | Claude (Anthropic) | Yes: `ANTHROPIC_API_KEY` |
+| Read the photo: wall color, wall lengths, doors/windows, surface problems | Claude (Anthropic) | Yes: `DIWHYMAN_ANTHROPIC_KEY` (or `ANTHROPIC_API_KEY`) |
 | Area, primer, coats, gallons, hours, costs | Plain math in `shared/` (runs in the browser, so totals update as you type) | No |
 | Color catalog and fan | Static files in `public/colors/` | No |
 | Show the room in the new color (Pro only) | OpenAI image editing | Yes: `OPENAI_API_KEY` |

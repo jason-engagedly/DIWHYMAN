@@ -7,6 +7,7 @@ import multer from "multer";
 import { analyzeRoomPhoto } from "./lib/analyzePhoto.js";
 import { analyzeImperfections } from "./lib/analyzeImperfections.js";
 import { previewWallColor } from "./lib/previewColor.js";
+import { analysisAvailable } from "./lib/anthropicClient.js";
 import { buildPaintPlan } from "./shared/paintCalc.js";
 import { estimateCosts } from "./shared/costs.js";
 import { estimateHours } from "./shared/hours.js";
@@ -33,7 +34,7 @@ app.use("/shared", express.static("shared"));
 // What this server has set up, so the page only shows features that will work.
 app.get("/api/config", (_req, res) => {
   res.json({
-    analysisAvailable: Boolean(process.env.ANTHROPIC_API_KEY),
+    analysisAvailable: analysisAvailable(),
     previewAvailable: Boolean(process.env.OPENAI_API_KEY),
     proDailyPreviewLimit: PRO_DAILY_LIMIT,
   });
@@ -143,7 +144,7 @@ function describeError(err) {
   }
   // Errors from the Claude or OpenAI services.
   if (err instanceof Anthropic.APIError || err instanceof OpenAI.APIError) {
-    const service = err instanceof Anthropic.APIError ? "ANTHROPIC_API_KEY" : "OPENAI_API_KEY";
+    const service = err instanceof Anthropic.APIError ? "DIWHYMAN_ANTHROPIC_KEY" : "OPENAI_API_KEY";
     if (err.status === 401 || err.status === 403) {
       return { status: 502, message: `The AI service rejected the API key. Check ${service} in your .env file.` };
     }
