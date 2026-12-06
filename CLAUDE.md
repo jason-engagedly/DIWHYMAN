@@ -27,7 +27,8 @@ DIWHYMAN is a DIY home-repair app. Painting is the first job type; the long-term
 ## Interactive demo
 
 - Source: `demo/template.html`. Build with `node scripts/build-demo.mjs`, which inlines `shared/` and writes `demo/dist/` (not committed).
-- Published at https://claude.ai/artifact/NE5aQgt6aTqy5dXEStNDhk. To update it, publish `demo/dist/bedroom-demo.html` to that URL with `demo/dist/colors/*.json` as files at `colors/...`.
+- Published at https://claude.ai/artifact/NE5aQgt6aTqy5dXEStNDhk. To update it, publish `demo/dist/bedroom-demo.html` to that URL with `demo/dist/colors/*.json` as files at `colors/...` and `demo/dist/room.jpg` at `room.jpg`.
+- The room photo (`demo/room.jpg`) is a free Unsplash image, a 3D rendering by Spl Interiors (unsplash.com/photos/0tVimluL_ls). The demo recolors its walls in a canvas; the wall, door, arch, bed and fan outlines are `ROOM_SHAPES` in `demo/template.html`, in the original 1600 × 1257 photo's pixels. A different photo needs new outlines.
 - When a change to `shared/` or the app's screens affects what the demo shows, update `demo/template.html` too, rebuild and republish.
 
 ## Cloud workspace notes
@@ -40,4 +41,5 @@ DIWHYMAN is a DIY home-repair app. Painting is the first job type; the long-term
   `env -u ANTHROPIC_BASE_URL ANTHROPIC_API_KEY="$DIWHYMAN_ANTHROPIC_KEY" NODE_USE_ENV_PROXY=1 OPENAI_API_KEY=proxy-injected PRO_ACCESS_CODES=TEST-PRO node server.js`
   To check the key is loaded, read `analysisAvailable` from `GET /api/config`.
 - The photo checks (`/api/analyze` for room photos, `/api/imperfections` for close-ups of damage) passed their first live test on 2026-12-06 with `test/fixtures/bedroom-damaged.jpg` (doorknob hole on the left wall, 5 nail holes on the back wall, hairline crack above the window, gap along the right baseboard): both found all four, in about 8–11 seconds each. The close-up check rated the hairline crack `structural_cracks` (medium confidence) because it runs toward the window corner; that follows the prompt's "when unsure, pick the serious type" rule. Decided: stay cautious, since the flag button keeps it calm.
+- The DIWHYMAN environment allows `unsplash.com` and `images.unsplash.com`. unsplash.com pages sit behind a bot check, so download from the image address on images.unsplash.com.
 - Next decision after that: hosting (Render or Railway) so the app has a public https link for a real phone demo. Both API keys then go in the hosting service's settings.

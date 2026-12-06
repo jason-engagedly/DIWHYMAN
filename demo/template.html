@@ -75,9 +75,10 @@
   small { display: block; font-size: 0.8rem; }
   .small { font-size: 0.85rem; }
 
-  /* ---------- Room illustration ---------- */
+  /* ---------- Room photo ---------- */
   .room-card { padding: 0; overflow: hidden; }
-  .room-card svg { display: block; width: 100%; height: auto; }
+  .room-card canvas { display: block; width: 100%; height: auto; background: #e9e0d6; }
+  .photo-credit { margin: 0; padding: 0 14px 10px; font-size: 0.72rem; color: var(--muted); }
   .room-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--bg); }
   .seg button {
@@ -250,7 +251,7 @@
     .big-numbers strong { font-size: 1.1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .blade, #wall-back, #wall-left { transition: none !important; }
+    .blade { transition: none !important; }
   }
 </style>
 
@@ -258,7 +259,7 @@
   <header class="top">
     <div>
       <h1>DIWHYMAN <span>Paint Planner</span></h1>
-      <p>Interactive demo: an imagined 10 × 10 ft bedroom. Change anything and the plan, hours and costs update instantly.</p>
+      <p>Interactive demo: a sample bedroom, about 14 × 14 ft. Change anything and the plan, hours and costs update instantly.</p>
     </div>
     <span class="demo-pill">Demo · sample room</span>
   </header>
@@ -267,76 +268,7 @@
     <!-- Left: the room and headline numbers -->
     <aside class="stage" aria-label="Your room">
       <div class="card room-card">
-        <svg viewBox="0 0 600 400" role="img" aria-label="Illustration of a bedroom whose walls show the selected paint color">
-          <defs>
-            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#cfe6f5" />
-              <stop offset="1" stop-color="#9cc3de" />
-            </linearGradient>
-            <radialGradient id="daylight" cx="0.75" cy="0.4" r="0.7">
-              <stop offset="0" stop-color="#ffffff" stop-opacity="0.22" />
-              <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#a87f57" />
-              <stop offset="1" stop-color="#8d6643" />
-            </linearGradient>
-          </defs>
-          <!-- ceiling -->
-          <polygon points="0,0 600,0 600,58 150,58" fill="#f4f2ec" />
-          <!-- walls (recolored by script) -->
-          <polygon id="wall-left" points="0,0 150,58 150,300 0,380" fill="#e8e2d4" style="transition: fill .35s ease" />
-          <polygon points="0,0 150,58 150,300 0,380" fill="#000000" opacity="0.13" />
-          <rect id="wall-back" x="150" y="58" width="450" height="242" fill="#e8e2d4" style="transition: fill .35s ease" />
-          <rect x="150" y="58" width="450" height="242" fill="url(#daylight)" />
-          <!-- corner line and crown shadow -->
-          <line x1="150" y1="58" x2="150" y2="300" stroke="#000" stroke-opacity="0.12" stroke-width="2" />
-          <polygon points="0,0 600,0 600,62 150,62 150,58" fill="#000" opacity="0.04" />
-          <!-- floor -->
-          <polygon points="0,380 150,300 600,300 600,400 0,400" fill="url(#floor)" />
-          <g stroke="#7a5638" stroke-opacity="0.35" stroke-width="1.5">
-            <line x1="40" y1="400" x2="185" y2="300" /><line x1="140" y1="400" x2="240" y2="300" />
-            <line x1="250" y1="400" x2="300" y2="300" /><line x1="360" y1="400" x2="370" y2="300" />
-            <line x1="470" y1="400" x2="440" y2="300" /><line x1="580" y1="400" x2="510" y2="300" />
-          </g>
-          <!-- baseboards -->
-          <rect x="150" y="292" width="450" height="9" fill="#fbfaf6" />
-          <polygon points="0,372 150,292 150,301 0,382" fill="#ecebe5" />
-          <!-- door on the left wall -->
-          <polygon points="38,93 104,120 104,325 38,361" fill="#f7f6f1" stroke="#d8d4c8" stroke-width="2" />
-          <polygon points="48,112 94,130 94,210 48,198" fill="none" stroke="#dcd8cc" stroke-width="2" />
-          <polygon points="48,218 94,228 94,308 48,330" fill="none" stroke="#dcd8cc" stroke-width="2" />
-          <circle cx="92" cy="232" r="4" fill="#b8a77a" />
-          <!-- window on the back wall -->
-          <rect x="420" y="96" width="128" height="120" fill="#fbfaf6" />
-          <rect x="428" y="104" width="112" height="104" fill="url(#glass)" />
-          <line x1="484" y1="104" x2="484" y2="208" stroke="#fbfaf6" stroke-width="5" />
-          <line x1="428" y1="156" x2="540" y2="156" stroke="#fbfaf6" stroke-width="5" />
-          <rect x="414" y="214" width="140" height="8" fill="#f0eee8" />
-          <path d="M408 88 h22 v150 q-14 4 -22 0 z" fill="#c9b9a0" />
-          <path d="M538 88 h22 v150 q-10 4 -22 0 z" fill="#c9b9a0" />
-          <rect x="402" y="84" width="164" height="5" rx="2" fill="#6b5a45" />
-          <!-- art above the bed -->
-          <rect x="226" y="104" width="84" height="58" fill="#3f4a44" />
-          <rect x="232" y="110" width="72" height="46" fill="#e9e4d8" />
-          <path d="M236 150 l18 -20 l14 12 l12 -16 l20 24 z" fill="#8aa695" />
-          <circle cx="288" cy="122" r="5" fill="#d9a441" />
-          <!-- bed -->
-          <rect x="196" y="196" width="146" height="78" rx="6" fill="#6f5640" />
-          <rect x="204" y="204" width="130" height="60" rx="4" fill="#7d624a" />
-          <polygon points="186,262 352,262 384,352 154,352" fill="#eceae4" />
-          <polygon points="178,300 360,300 386,352 152,352" fill="#9fb3bf" />
-          <polygon points="152,352 386,352 384,366 154,366" fill="#869aa6" />
-          <ellipse cx="236" cy="256" rx="30" ry="12" fill="#fbfaf7" />
-          <ellipse cx="302" cy="256" rx="30" ry="12" fill="#fbfaf7" />
-          <!-- nightstand + lamp -->
-          <rect x="356" y="244" width="46" height="56" rx="3" fill="#7d624a" />
-          <rect x="356" y="268" width="46" height="3" fill="#6f5640" />
-          <rect x="376" y="226" width="5" height="18" fill="#5c5348" />
-          <path d="M364 206 h30 l6 22 h-42 z" fill="#efe3c8" />
-          <!-- rug -->
-          <polygon points="120,384 430,384 470,400 80,400" fill="#c7a98a" opacity="0.85" />
-        </svg>
+        <canvas id="room-canvas" width="1200" height="943" role="img" aria-label="Photo of the sample bedroom, with its walls shown in the selected paint color"></canvas>
         <div class="room-bar">
           <div class="seg" role="group" aria-label="Show the room before or after painting">
             <button type="button" id="show-before" aria-pressed="false">Before</button>
@@ -344,6 +276,7 @@
           </div>
           <span class="room-caption" id="room-caption"></span>
         </div>
+        <p class="photo-credit">Sample room: a 3D rendering by Spl Interiors on Unsplash.</p>
       </div>
 
       <div class="kpis" aria-live="polite">
@@ -364,14 +297,13 @@
 
       <section class="card">
         <h2><span class="num">1</span> Photo analysis</h2>
-        <p class="hint small">In the real app, you snap a photo and AI reads the room. For this demo, here's what it would report for the imagined bedroom:</p>
+        <p class="hint small">In the real app, you snap a photo and AI reads the room. Here's what it reported for this sample room's photo:</p>
         <dl class="analysis">
-          <div><dt>Walls</dt><dd>4 × 10 ft</dd></div>
-          <div><dt>Ceiling height</dt><dd>8 ft</dd></div>
-          <div><dt>Doors / windows</dt><dd>1 / 1</dd></div>
-          <div><dt>Current color</dt><dd>Warm beige</dd></div>
-          <div><dt>Repairs</dt><dd>6 nail holes, 1 dent, 2 trim gaps</dd></div>
-          <div><dt>Size confidence</dt><dd>Medium</dd></div>
+          <div><dt>Walls in photo</dt><dd>12.5, 14 and 14 ft</dd></div>
+          <div><dt>Ceiling height</dt><dd>9 ft</dd></div>
+          <div><dt>Doors / windows</dt><dd>2 / 0</dd></div>
+          <div><dt>Current color</dt><dd>Warm off-white</dd></div>
+          <div><dt>Size confidence</dt><dd>Low: it spotted that the photo is a 3D rendering</dd></div>
         </dl>
         <button type="button" class="link" id="reset-room">Reset to the sample bedroom</button>
       </section>
@@ -390,12 +322,12 @@
           <label for="doors">Doors <input id="doors" type="number" inputmode="numeric" min="0" step="1" /></label>
           <label for="windows">Windows <input id="windows" type="number" inputmode="numeric" min="0" step="1" /></label>
         </div>
-        <label class="check" for="include-ceiling"><input type="checkbox" id="include-ceiling" /> Paint the ceiling too (adds 100 sq ft)</label>
+        <label class="check" for="include-ceiling"><input type="checkbox" id="include-ceiling" /> Paint the ceiling too</label>
         <div class="total-box" id="area-total" aria-live="polite"></div>
         <label for="current-color">Current wall color
           <span class="color-row">
             <input id="current-color" type="color" />
-            <span class="muted">Warm beige in the sample room</span>
+            <span class="muted">Warm off-white in the sample room</span>
           </span>
         </label>
         <fieldset>
@@ -406,7 +338,7 @@
 
       <section class="card" id="step-repairs">
         <h2><span class="num">3</span> Holes, cracks and gaps</h2>
-        <p class="hint small">In the real app, you add close-up photos and AI sorts each spot into the right fix. Here's what it found in the sample bedroom. Change or add repairs to see the plan update.</p>
+        <p class="hint small">In the real app, you add close-up photos and AI sorts each spot into the right fix. The photo has no damage, so here are some typical repairs as an example. Change or add repairs to see the plan update.</p>
         <ul class="repairs" id="repairs"></ul>
         <button type="button" class="link" id="add-repair">+ Add a repair</button>
         <div id="exp-drywall_patching" class="exp-slot"></div>
@@ -458,7 +390,7 @@
 
       <section class="card">
         <h2>See it in your own room <span class="pro-badge">PRO</span></h2>
-        <p class="hint">The illustration above is a free stand-in. In the full app, Pro members get an AI-generated photo of their own room finished: holes, cracks and gaps repaired, and the walls repainted in the chosen color. It's locked for free users because each image costs money to make.</p>
+        <p class="hint">The live recolor above is a quick, free stand-in. In the full app, Pro members get an AI-generated photo of their own room finished: holes, cracks and gaps repaired, and the walls repainted in the chosen color. It's locked for free users because each image costs money to make.</p>
       </section>
 
       <p class="foot">Paint colors from the open <a href="https://github.com/jpederson/colornerd" target="_blank" rel="noopener">colornerd</a> dataset. On-screen colors are approximate. Brand and color names belong to their owners. Prices and hours are ballpark estimates.</p>
@@ -471,18 +403,19 @@
 
 const $ = (id) => document.getElementById(id);
 const SAMPLE = {
-  walls: [10, 10, 10, 10],
-  height: 8,
-  doors: 1,
-  windows: 1,
+  // From the live room photo check: 3 walls in the photo, plus the wall behind the camera.
+  walls: [12.5, 14, 14, 14],
+  height: 9,
+  doors: 2,
+  windows: 0,
   ceiling: false,
-  currentHex: "#e8e2d4",
+  currentHex: "#e9e0d6",
   conditions: [],
   // What the close-up photo check would report for this room.
   repairs: [
-    { type: "nail_holes", count: 6, note: "Seen above the bed (old picture hooks)" },
-    { type: "medium_holes", count: 1, note: "Seen behind the door, from the doorknob" },
-    { type: "trim_gaps", count: 2, note: "Seen along the window casing and one baseboard" },
+    { type: "nail_holes", count: 6, note: "Seen on the right wall (old picture hooks)" },
+    { type: "medium_holes", count: 1, note: "Seen behind the left door, from the doorknob" },
+    { type: "trim_gaps", count: 2, note: "Seen along a door casing and one baseboard" },
   ],
 };
 // Start on a real catalog color so the plan is filled in before the catalog loads.
@@ -573,7 +506,7 @@ function readRoom() {
     doors: Number($("doors").value),
     windows: Number($("windows").value),
     includeCeiling: $("include-ceiling").checked,
-    // A 10 x 10 room: ceiling is 100 sq ft. For other layouts, use the first two walls.
+    // Ceiling area from the first two walls (a rectangular room).
     ceilingSqFt: (walls[0] || 0) * (walls[1] || walls[0] || 0),
     currentColorHex: $("current-color").value,
     conditions,
@@ -745,14 +678,147 @@ function renderAreaTotal(room, a) {
     <div class="total-line grand"><span>Total to paint</span><span>${fmt(a.totalSqFt)} sq ft</span></div>`;
 }
 
-// ---------- Room illustration ----------
+// ---------- Room photo ----------
+// The sample photo with its walls recolored. Wall pixels are found once: inside the traced wall
+// shapes below and wall-colored (which leaves out the wood doors, baseboards and arch). Each wall
+// pixel keeps its own light and shadow, measured against the average wall, so the lamp glow and
+// corner shading carry over to the new color.
+// Shapes are in the original 1600 x 1257 photo's pixels.
+const ROOM_SHAPES = {
+  walls: [
+    [[0, 70], [265, 268], [265, 986], [0, 1130]], // left
+    [[265, 268], [1272, 268], [1272, 988], [265, 988]], // back
+    [[1272, 268], [1600, 42], [1600, 1180], [1272, 988]], // right
+  ],
+  // Arch (with its white trim), bed, doors and ceiling fan, cut out of the walls.
+  archLeft: 483, archRight: 1060, archTop: 309, archBottom: 990,
+  cutouts: [
+    // bed
+    [[545, 850], [1000, 850], [1030, 871], [1057, 882], [1082, 902], [1102, 919], [1122, 937], [1140, 949], [1136, 962],
+      [1128, 986], [1126, 1000], [440, 1000], [444, 968], [446, 953], [454, 933], [464, 918], [484, 912], [500, 891], [524, 871]],
+    // doors, frames included
+    [[184, 412], [266, 438], [266, 992], [188, 1024]],
+    [[1270, 438], [1354, 410], [1354, 1024], [1270, 992]],
+    // ceiling fan: left blade, top blade, hub and lower blade
+    [[553, 315], [590, 308], [640, 306], [700, 307], [722, 309], [722, 321], [700, 321], [640, 322], [590, 322], [553, 319]],
+    [[736, 262], [764, 262], [776, 278], [830, 275], [862, 278], [842, 289], [792, 302], [776, 309], [736, 309]],
+    [[698, 318], [722, 306], [800, 306], [822, 318], [808, 334], [760, 338], [712, 332]],
+    [[798, 315], [842, 323], [868, 330], [892, 340], [850, 343], [806, 336]],
+  ],
+};
+const room = { ready: false };
+
+function setupRoomPhoto() {
+  const canvas = $("room-canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const img = new Image();
+  img.onload = () => {
+    const { width: w, height: h } = canvas;
+    ctx.drawImage(img, 0, 0, w, h);
+    room.base = ctx.getImageData(0, 0, w, h);
+    try {
+      buildWallMask(w, h);
+      room.ready = true;
+    } catch {
+      room.ready = false; // can't read the pixels: just show the photo
+    }
+    paintRoom();
+  };
+  img.src = "room.jpg";
+}
+
+function buildWallMask(w, h) {
+  const k = w / 1600;
+  const shapes = document.createElement("canvas");
+  shapes.width = w;
+  shapes.height = h;
+  const c = shapes.getContext("2d");
+  const poly = (pts) => {
+    c.beginPath();
+    pts.forEach(([x, y], i) => (i ? c.lineTo(x * k, y * k) : c.moveTo(x * k, y * k)));
+    c.closePath();
+    c.fill();
+  };
+  c.fillStyle = "#fff";
+  ROOM_SHAPES.walls.forEach(poly);
+  c.fillStyle = "#000";
+  const { archLeft: l, archRight: r, archTop: t, archBottom: b } = ROOM_SHAPES;
+  const rad = (r - l) / 2;
+  c.beginPath();
+  c.moveTo(l * k, b * k);
+  c.lineTo(l * k, (t + rad) * k);
+  c.arc(((l + r) / 2) * k, (t + rad) * k, rad * k, Math.PI, 0);
+  c.lineTo(r * k, b * k);
+  c.closePath();
+  c.fill();
+  ROOM_SHAPES.cutouts.forEach(poly);
+  const inShape = c.getImageData(0, 0, w, h).data;
+
+  // Linear-light lookup so shading scales the way light does.
+  const toLin = new Float32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const v = i / 255;
+    toLin[i] = v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  }
+  const px = room.base.data;
+  const n = w * h;
+  room.mask = new Float32Array(n);
+  room.light = new Float32Array(n);
+  let sum = 0;
+  let count = 0;
+  for (let i = 0; i < n; i++) {
+    const shape = inShape[i * 4] / 255;
+    if (!shape) continue;
+    const r8 = px[i * 4], g8 = px[i * 4 + 1], b8 = px[i * 4 + 2];
+    // Wood is much redder than the walls: fade the mask out as red's share rises.
+    const redShare = r8 / (r8 + g8 + b8 || 1);
+    const wallness = Math.min(1, Math.max(0, (0.41 - redShare) / 0.008));
+    const m = shape * wallness;
+    if (!m) continue;
+    const y = 0.2126 * toLin[r8] + 0.7152 * toLin[g8] + 0.0722 * toLin[b8];
+    room.mask[i] = m;
+    room.light[i] = y;
+    if (m > 0.9) {
+      sum += y;
+      count++;
+    }
+  }
+  const avg = sum / count;
+  for (let i = 0; i < n; i++) if (room.mask[i]) room.light[i] /= avg;
+  room.toLin = toLin;
+  room.out = new ImageData(new Uint8ClampedArray(px), w, h);
+}
+
+function recolorRoom(hex) {
+  const ctx = $("room-canvas").getContext("2d");
+  if (!room.ready) return;
+  const lin = [1, 3, 5].map((i) => room.toLin[parseInt(hex.slice(i, i + 2), 16)]);
+  const toSrgb = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.min(1, v) ** (1 / 2.4) - 0.055);
+  const src = room.base.data;
+  const out = room.out.data;
+  out.set(src);
+  for (let i = 0, n = room.mask.length; i < n; i++) {
+    const m = room.mask[i];
+    if (!m) continue;
+    const s = room.light[i];
+    for (let ch = 0; ch < 3; ch++) {
+      const v = toSrgb(lin[ch] * s);
+      out[i * 4 + ch] = src[i * 4 + ch] * (1 - m) + v * m;
+    }
+  }
+  ctx.putImageData(room.out, 0, 0);
+}
+
 function paintRoom() {
-  const hex = state.showAfter ? state.chosen.hex : $("current-color").value;
-  $("wall-back").setAttribute("fill", hex);
-  $("wall-left").setAttribute("fill", hex);
+  const shown = state.showAfter ? state.chosen.hex : "before";
+  if (room.base && shown !== room.shown) {
+    if (state.showAfter) recolorRoom(state.chosen.hex);
+    else $("room-canvas").getContext("2d").putImageData(room.base, 0, 0);
+    room.shown = shown;
+  }
   $("room-caption").textContent = state.showAfter
     ? `After: ${state.chosen.name}`
-    : "Before: warm beige";
+    : "Before: warm off-white";
   $("show-before").setAttribute("aria-pressed", String(!state.showAfter));
   $("show-after").setAttribute("aria-pressed", String(state.showAfter));
 }
@@ -1044,6 +1110,7 @@ $("paint-price").value = Costs.COST_DEFAULTS.paintPerGallon[START_COLOR.brandId]
 $("primer-price").value = Costs.COST_DEFAULTS.primerPerGallon;
 renderBrandTabs();
 update();
+setupRoomPhoto();
 selectBrand(state.brandId).then(() => {
   // Open the fan on the strip holding the starting color.
   const c = state.catalogs[state.brandId]?.colors.find((x) => x.code === START_COLOR.code);

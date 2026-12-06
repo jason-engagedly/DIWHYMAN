@@ -68,7 +68,7 @@ Painting is the first job type, chosen because it's common, low-risk and easy to
 | Cost estimate: DIY materials vs. pro labor + materials, with Dollars / Time toggle | Done |
 | AI preview of the finished room: damage repaired and walls repainted in the new color | Done, Pro-only. Tested live with OpenAI (`gpt-image-2`): about 11 seconds per image |
 | Pro access via access codes | Done (stand-in until real payments) |
-| Interactive demo of a sample 10 × 10 bedroom | Done |
+| Interactive demo of a sample bedroom: a free Unsplash photo whose walls recolor live to the chosen paint, with room numbers from a live run of the photo check | Done |
 
 ### Not built yet (painting)
 
@@ -270,3 +270,4 @@ Decisions made while building the painting prototype, so they aren't reopened by
 | 2026-11-21 | Added "Product decisions so far" and "Open questions" (section 10), the learning and videos plan, and the updated Phase 1 list. Demo source and test photos moved into the repository. |
 | 2026-12-06 | Photo checks passed their first live test with Claude: the room check and the close-up check both found all four problems in the test room. The close-up check rated a hairline crack near the window corner as possibly structural (open question added). |
 | 2026-12-06 | Warnings moved behind one 🚩 flag button in the plan, with calmer wording; the AI's notes now give tips only. Added a lead paint flag for painting. Settled the crack question: stay cautious. |
+| 2026-12-06 | The demo now shows a real-looking room: a free Unsplash photo (a 3D rendering by Spl Interiors) whose walls recolor live to the chosen paint, keeping the lighting. Its room numbers come from a live run of the photo check, which noticed the photo is a rendering. |
