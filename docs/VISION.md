@@ -1,6 +1,6 @@
 # DIWHYMAN: Product Vision and Build Plan
 
-_Living document. Last updated: 2026-11-21._
+_Living document. Last updated: 2026-12-06._
 
 This document explains what DIWHYMAN is, where it stands today, how it can make money, and what gets built next. It's written for anyone joining the project, whether building it or backing it. It's updated as the product changes; see the [change log](#change-log) at the end.
 
@@ -54,12 +54,12 @@ Painting is the first job type, chosen because it's common, low-risk and easy to
 
 | Feature | Status |
 |---|---|
-| Photo analysis (AI reads wall size, color, doors/windows, condition) | Built, not yet tested with a live API key |
+| Photo analysis (AI reads wall size, color, doors/windows, condition) | Done. Passed its first live test with Claude: about 11 seconds per photo |
 | Wall-by-wall measurements with a live square-footage total | Done |
 | Color catalog: ~9,900 Sherwin-Williams, Benjamin Moore and Behr colors in a "fan deck" | Done (Benjamin Moore data has gaps) |
 | Primer and coats recommendation based on color change and wall condition | Done |
 | Shopping list in whole gallons, with leftover note | Done |
-| Holes, cracks and gaps: close-up photo check (AI) or a hand-entered list. Each repair gets the right fix (caulk, spackle, mesh patch, tape, new drywall), a difficulty rating, materials, time and pro price | Done; photo check not yet tested with a live API key |
+| Holes, cracks and gaps: close-up photo check (AI) or a hand-entered list. Each repair gets the right fix (caulk, spackle, mesh patch, tape, new drywall), a difficulty rating, materials, time and pro price | Done. Photo check passed its first live test: found all 4 problems in the test room, about 8 seconds |
 | Safety flags: water damage and wide or diagonal cracks get "have a pro look first" | Done |
 | Sanding as a standard step: light sand before the wipe-down, and between every coat | Done |
 | Time estimate in phases (Prep → Coatings → Cleanup) with checkpoints | Done |
@@ -176,7 +176,6 @@ These numbers decide whether the business works, and none have been measured yet
 
 ### Phase 1: Finish painting (now)
 
-- First live test of the photo checks (room photo and holes/cracks) with an Anthropic API key. The AI preview has already passed its live tests.
 - Edge choices (cut in vs. tape) with experience-based defaults, plus the first "Watch how" video slots
 - Neutral wording in the cost comparison, plus a "why pros cost more" breakdown
 - Step-by-step guide for each phase, with video links
@@ -253,6 +252,7 @@ Decisions made while building the painting prototype, so they aren't reopened by
 - Add a short note under the finished-room preview when the repairs include water damage or wide cracks, so the clean picture doesn't hide that a pro should look first?
 - The DIY-vs-pro wording still leans DIY in places ("Doing it yourself saves…"). Rework it to the neutral form in principle 1.
 - Check the difficulty ratings and time rates with working tradespeople.
+- In the first live test, the close-up check called a hairline crack running toward a window corner a possible structural crack, which brings a "have a pro look" warning. That follows the rule "when unsure, pick the serious type." Keep it that cautious, or ask the user a follow-up (how wide is it? is it growing?) before flagging?
 
 ---
 
@@ -266,3 +266,4 @@ Decisions made while building the painting prototype, so they aren't reopened by
 | 2026-11-15 | OpenAI connected; the AI room preview passed its first live test. |
 | 2026-11-21 | The AI preview now shows the finished room (holes, cracks and gaps repaired, then painted), tested on a realistic AI-generated room with damage. |
 | 2026-11-21 | Added "Product decisions so far" and "Open questions" (section 10), the learning and videos plan, and the updated Phase 1 list. Demo source and test photos moved into the repository. |
+| 2026-12-06 | Photo checks passed their first live test with Claude: the room check and the close-up check both found all four problems in the test room. The close-up check rated a hairline crack near the window corner as possibly structural (open question added). |
